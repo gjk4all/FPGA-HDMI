@@ -19,14 +19,25 @@ module top (
     );
 
     // The picture from chapter 4: where we are, and which color goes there.
-    wire [9:0] x;
-    wire [9:0] y;
-    wire       hsync;
-    wire       vsync;
-    wire       visible;
-    wire [7:0] red;
-    wire [7:0] green;
-    wire [7:0] blue;
+    wire [9:0]  x;
+    wire [9:0]  y;
+    wire        hsync;
+    wire        vsync;
+    wire        visible;
+    wire        hsync2;
+    wire        vsync2;
+    wire        visible2;
+    wire [11:0] address;
+    wire [4:0]  row;
+    wire        rd;
+    wire [15:0] data;
+    wire        ack;
+    wire [7:0]  attr;
+    wire [7:0]  char;
+    wire        ack2;
+    wire [7:0]  red;
+    wire [7:0]  green;
+    wire [7:0]  blue;
 
     raster scan (
         .clk     (pixel_clk),
@@ -37,13 +48,49 @@ module top (
         .visible (visible)
     );
 
-    pattern picture (
+    crt_controller controller (
         .x       (x),
         .y       (y),
         .visible (visible),
-        .red     (red),
-        .green   (green),
-        .blue    (blue)
+        .address (address),
+        .row     (row),
+        .rd      (rd)
+    );
+
+    delay delay (
+        .clk         (pixel_clk),
+        .hsync_in    (hsync),
+        .vsync_in    (vsync),
+        .visible_in  (visible),
+        .hsync_out   (hsync2),
+        .vsync_out   (vsync2),
+        .visible_out (visible2)
+    );
+
+    character_ram ram (
+        .clk        (pixel_clk),
+        .d_address  (address),
+        .d_rd       (rd),
+        .d_data_out (data),
+        .d_ack      (ack)
+    );
+
+    character_rom rom (
+        .clk         (pixel_clk),
+        .enable      (ack),
+        .row         (row),
+        .data        (data),
+        .attribute   (attr),
+        .character   (char),
+        .acknowledge (ack2)
+    );
+
+    shift_reg sr (
+        .clk       (pixel_clk),
+        .load      (ack2),
+        .attribute (attr),
+        .character (char),
+        .color     ({red, green, blue})
     );
 
     // Three encoders, one for each color. Between the pictures, the blue one
@@ -55,8 +102,8 @@ module top (
     tmds blue_encoder (
         .clk     (pixel_clk),
         .data    (blue),
-        .control ({vsync, hsync}),
-        .visible (visible),
+        .control ({vsync2, hsync2}),
+        .visible (visible2),
         .code    (blue_code)
     );
 
@@ -64,7 +111,7 @@ module top (
         .clk     (pixel_clk),
         .data    (green),
         .control (2'b00),
-        .visible (visible),
+        .visible (visible2),
         .code    (green_code)
     );
 
@@ -72,7 +119,7 @@ module top (
         .clk     (pixel_clk),
         .data    (red),
         .control (2'b00),
-        .visible (visible),
+        .visible (visible2),
         .code    (red_code)
     );
 

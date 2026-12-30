@@ -13,7 +13,7 @@ FREQ    = 27
 
 # The building blocks of this chapter. Test benches and circuits pick what they need.
 # wildcard keeps only the files that are already there, so you can build as you follow along.
-BLOCKS  = $(wildcard raster.v pattern.v tmds.v serializer.v pll.v)
+BLOCKS  = $(wildcard raster.v  crt_controller.v delay.v character_ram.v character_rom.v shift_reg.v tmds.v serializer.v pll.v)
 
 test: test-tmds test-screen
 
