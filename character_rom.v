@@ -8,7 +8,7 @@ module character_rom (
     output reg        acknowledge
 );
     localparam WORDS = 4096;
-    localparam FILE = "font_8x16.mem";
+    localparam FILE = "build/font_8x16.mem";
 
     reg [7:0] rom [0:WORDS - 1];
 

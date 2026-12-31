@@ -6,7 +6,7 @@ module character_ram (
     output reg        d_ack
 );
     localparam WORDS = 4096;
-    localparam FILE = "testscreen.hex";
+    localparam FILE = "build/testscreen.hex";
 
     reg [15:0] cells [0:WORDS - 1];
 

@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 # --- Configuration ---
 TTF_PATH = "ModernDOS8x16.ttf"  # Path to your .ttf file
-OUTPUT_MEM = "font_8x16.mem"    # Output Verilog .mem file
+OUTPUT_MEM = "build/font_8x16.mem"    # Output Verilog .mem file
 FONT_SIZE = 16                  # Adjust (12-16) to best fit the 8x16 cell
 Y_OFFSET = 0                    # Vertical nudge (can be negative or positive)
 ENCODING = "cp437"              # Use "cp437" for extended DOS/VGA chars, or "latin-1"

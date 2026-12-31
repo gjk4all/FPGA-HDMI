@@ -9,7 +9,7 @@
 BUILD  ?= build
 DEVICE  = GW2AR-LV18QN88C8/I7
 FAMILY  = GW2A-18C
-FREQ    = 27
+FREQ    = 126
 
 # The building blocks of this chapter. Test benches and circuits pick what they need.
 # wildcard keeps only the files that are already there, so you can build as you follow along.
