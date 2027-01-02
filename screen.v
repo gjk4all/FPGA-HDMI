@@ -208,6 +208,7 @@ module top (
             state <= 0;
             wr_char <= 0;
             rd_char <= 0;
+        end
 
         if (state) begin
             case (state)
@@ -334,7 +335,7 @@ module top (
     end
 
     // OC output
-    assign nacknowledge = ((acknowledge) ? 0 : 1'bz);
+    assign nacknowledge = acknowledge ? 0 : 1'bz;
 
     if (!acknowledge)
         assign databus = 8'bZ;
